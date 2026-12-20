@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gửi Cô Ngọc Anh - Bất Ngờ Nhỏ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-pink: #ffe1ec;
+      --bg-blue: #dff2ff;
+      --bg-sun: #fff3c7;
+      --primary-pink: #ff6f9c;
+      --primary-blue: #4ea8de;
+      --sun-gold: #f5b700;
+      --text-main: #2d3748;
+      --text-muted: #5a6778;
+      --glass-bg: rgba(255, 255, 255, 0.74);
+      --glass-border: rgba(255, 255, 255, 0.88);
+      --shadow-soft: 0 24px 60px rgba(78, 168, 222, 0.18), 0 8px 24px rgba(255, 111, 156, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: var(--text-main);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at 15% 20%, var(--bg-pink) 0%, transparent 48%),
+        radial-gradient(circle at 85% 25%, var(--bg-blue) 0%, transparent 50%),
+        radial-gradient(circle at 50% 85%, var(--bg-sun) 0%, transparent 52%),
+        linear-gradient(135deg, #fff5f8 0%, #eef8ff 50%, #fffbe6 100%);
+      position: relative;
+    }
+
+    .bg-decor { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .sunflower { position: absolute; opacity: 0.9; filter: drop-shadow(0 12px 24px rgba(245, 183, 0, 0.25)); animation: slowSpin 38s linear infinite; }
+    .sunflower-1 { width: 240px; height: 240px; top: -45px; left: -45px; }
+    .sunflower-2 { width: 280px; height: 280px; bottom: -65px; right: -55px; animation-direction: reverse; animation-duration: 46s; }
+    .sunflower-3 { width: 140px; height: 140px; top: 16%; right: 8%; opacity: 0.65; animation-duration: 30s; }
+    @keyframes slowSpin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+    .petal {
+      position: fixed; top: -20px; width: 14px; height: 14px;
+      border-radius: 50% 0 50% 50%; pointer-events: none; z-index: 1; opacity: 0.75;
+      animation: fall linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+      12% { opacity: 0.85; }
+      90% { opacity: 0.8; }
+      100% { transform: translateY(108vh) translateX(80px) rotate(360deg); opacity: 0; }
+    }
+
+    .stage {
+      position: relative; z-index: 10; width: 100%; max-width: 900px; min-height: 580px;
+      padding: 20px; display: flex; align-items: center; justify-content: center; perspective: 1200px;
+    }
+
+    .progress-dots {
+      position: fixed; top: 24px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 10px; z-index: 20;
+      background: rgba(255, 255, 255, 0.58); backdrop-filter: blur(10px);
+      padding: 8px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    .dot { width: 10px; height: 10px; border-radius: 999px; background: rgba(78, 168, 222, 0.3); transition: all 0.5s cubic-bezier(0.22, 1, 0.36, 1); cursor: pointer; }
+    .dot.active { width: 28px; background: linear-gradient(90deg, var(--primary-pink), var(--primary-blue)); }
+
+    .card {
+      position: absolute; width: min(94vw, 760px); padding: 34px 36px 28px; border-radius: 32px;
+      background: var(--glass-bg); backdrop-filter: blur(22px); -webkit-backdrop-filter: blur(22px);
+      border: 1.5px solid var(--glass-border); box-shadow: var(--shadow-soft); text-align: center;
+      display: flex; flex-direction: column; align-items: center; gap: 16px;
+      opacity: 0; pointer-events: none; transform: scale(0.84) translateY(28px) rotateX(8deg);
+      filter: blur(14px); border-radius: 56px;
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.75s cubic-bezier(0.22, 1, 0.36, 1), width 0.75s cubic-bezier(0.22, 1, 0.36, 1), padding 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card.active { opacity: 1; pointer-events: auto; transform: scale(1) translateY(0) rotateX(0deg); filter: blur(0px); border-radius: 32px; }
+    .card.prev { transform: scale(0.88) translateX(-55px) translateY(-12px) rotateY(-8deg); filter: blur(12px); opacity: 0; }
+    .card.special { width: min(96vw, 840px); padding: 42px 42px 34px; background: rgba(255, 255, 255, 0.86); box-shadow: 0 30px 80px rgba(255, 111, 156, 0.28), 0 0 0 3px rgba(255, 192, 212, 0.68); }
+    .card.special.active { transform: scale(1.04) translateY(0); }
+
+    /* Bố cục 2 cột cho bảng mở đầu có ảnh cô Ngọc Anh */
+    .hero-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: center;
+      text-align: left;
+    }
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
+    }
+    .hero-copy .btn-group {
+      justify-content: flex-start;
+    }
+
+    /* Khung ảnh trang trí hợp tông áo dài vàng + hoa hướng dương */
+    .portrait-frame {
+      position: relative;
+      width: 100%;
+      max-width: 280px;
+      aspect-ratio: 3 / 4;
+      margin: 0 auto;
+      border-radius: 140px 140px 28px 28px;
+      padding: 8px;
+      background: linear-gradient(155deg, #ffd166, #ff8fab 55%, #8ecae6);
+      box-shadow: 0 18px 38px rgba(245, 183, 0, 0.24), 0 10px 24px rgba(255, 111, 156, 0.2);
+    }
+    .portrait-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 132px 132px 22px 22px;
+      background: radial-gradient(circle at 50% 25%, #fff9db 0%, #ffe8f0 70%, #e0f2fe 100%);
+      display: block;
+    }
+    .portrait-tag {
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #7c4700;
+      background: rgba(255, 250, 224, 0.96);
+      border: 1px solid rgba(245, 183, 0, 0.55);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    /* Avatar nhỏ gọn ở các bảng nội dung */
+    .card-header-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .mini-avatar {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: center top;
+      border: 2.5px solid #ffd166;
+      box-shadow: 0 6px 16px rgba(245, 183, 0, 0.28);
+      background: #fff8dc;
+    }
+
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; letter-spacing: 0.4px; color: #c2416d; background: rgba(255, 111, 156, 0.14); }
+    .icon-top { font-size: 2.2rem; line-height: 1; animation: floatY 3s ease-in-out infinite; }
+    @keyframes floatY { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+    h1, h2 {
+      font-family: 'Dancing Script', cursive; font-size: clamp(1.9rem, 4vw, 2.65rem); line-height: 1.2;
+      background: linear-gradient(120deg, #ff4f8b, #3a86ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .card.special h2 { font-size: clamp(2.15rem, 4.6vw, 3rem); }
+    .content-text { font-size: 1.02rem; line-height: 1.78; color: var(--text-muted); max-width: 580px; }
+    .content-text strong { color: var(--text-main); }
+
+    .btn-group { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 6px; width: 100%; }
+    .btn {
+      border: none; outline: none; cursor: pointer; padding: 13px 28px; border-radius: 999px;
+      font-family: 'Be Vietnam Pro', sans-serif; font-size: 0.96rem; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary { color: #fff; background: linear-gradient(135deg, #ff6f9c, #4ea8de); box-shadow: 0 10px 24px rgba(255, 111, 156, 0.3); }
+    .btn-yes { color: #fff; background: linear-gradient(135deg, #f5b700, #ff6f9c); box-shadow: 0 10px 24px rgba(245, 183, 0, 0.32); }
+    .btn-ghost { color: var(--text-main); background: rgba(255, 255, 255, 0.82); border: 1.5px solid rgba(78, 168, 222, 0.3); }
+    .nav-row { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-top: 8px; padding-top: 14px; border-top: 1px dashed rgba(78, 168, 222, 0.25); }
+    .garden-link { margin-top: 4px; padding: 15px 34px; font-size: 1.05rem; animation: pulseGlow 2.2s infinite; }
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 10px 26px rgba(255, 111, 156, 0.35); }
+      50% { box-shadow: 0 14px 38px rgba(255, 79, 139, 0.55), 0 0 0 8px rgba(255, 111, 156, 0.14); }
+    }
+
+    .music-dock {
+      position: fixed; right: 22px; bottom: 22px; z-index: 30;
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.84); backdrop-filter: blur(12px);
+      color: var(--text-main); font-size: 0.86rem; font-weight: 600;
+      box-shadow: 0 10px 24px rgba(78, 168, 222, 0.2);
+    }
+    .music-toggle { border: none; background: transparent; color: inherit; cursor: pointer; display: inline-flex; align-items: center; gap: 7px; font: inherit; }
+    .music-bars { display: inline-flex; align-items: flex-end; gap: 2px; height: 14px; }
+    .music-bars i { display: block; width: 3px; height: 5px; border-radius: 2px; background: var(--primary-pink); transition: height 0.2s; }
+    .music-dock.playing .music-bars i:nth-child(1) { animation: eq 0.8s ease-in-out infinite; }
+    .music-dock.playing .music-bars i:nth-child(2) { animation: eq 0.6s ease-in-out infinite 0.15s; }
+    .music-dock.playing .music-bars i:nth-child(3) { animation: eq 0.9s ease-in-out infinite 0.3s; }
+    .vol-slider { width: 68px; accent-color: var(--primary-pink); cursor: pointer; }
+    @keyframes eq { 0%, 100% { height: 4px; } 50% { height: 14px; } }
+
+    #heartLayer { position: fixed; inset: 0; pointer-events: none; z-index: 5; overflow: hidden; }
+    .floating-heart { position: fixed; bottom: -30px; font-size: 22px; animation: riseHeart linear forwards; opacity: 0; filter: drop-shadow(0 4px 8px rgba(255, 79, 139, 0.3)); }
+    @keyframes riseHeart {
+      0% { transform: translateY(0) scale(0.7) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.95; }
+      100% { transform: translateY(-110vh) scale(1.25) rotate(24deg); opacity: 0; }
+    }
+
+    @media (max-width: 720px) {
+      body { overflow-y: auto; }
+      .stage { min-height: auto; padding: 72px 12px 86px; }
+      .card, .card.special { padding: 26px 20px 22px; }
+      .card.special.active { transform: scale(1); }
+      .hero-grid { grid-template-columns: 1fr; text-align: center; }
+      .hero-copy { align-items: center; }
+      .hero-copy .btn-group { justify-content: center; }
+      .portrait-frame { max-width: 210px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Đặt file nhạc gốc (bgm.mp3 hoặc bgm.wav) và ảnh 1000027786.png cùng thư mục với index.html -->
+  <audio id="bgmAudio" loop preload="auto" playsinline>
+    <source src="d:\New folder (6)\soundcloud-snowman - sia slowed-635611020.m4a" type="audio/mpeg" />
+    <source src="./bgm.wav" type="audio/wav" />
+  </audio>
+
+  <div class="music-dock" id="musicDock">
+    <button class="music-toggle" id="musicToggle" type="button" onclick="toggleMusic()" aria-label="Bật hoặc tắt nhạc nền">
+      <span class="music-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span id="musicLabel">Nhạc nhẹ</span>
+    </button>
+    <input class="vol-slider" id="volSlider" type="range" min="0.05" max="0.55" step="0.01" value="0.28" title="Âm lượng nền (bé đến trung bình)" />
+  </div>
+
+  <div class="bg-decor">
+    <svg class="sunflower sunflower-1" viewBox="0 0 200 200" aria-hidden="true">
+      <g transform="translate(100,100)">
+        <g fill="#f5b700">
+          <ellipse rx="14" ry="42" transform="rotate(0) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(24) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(48) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(72) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(96) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(120) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(144) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(168) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(192) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(216) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(240) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(264) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(288) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(312) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(336) translate(0,-48)"/>
+        </g>
+        <circle r="34" fill="#5c3a21"/><circle r="24" fill="#70482b" opacity="0.7"/>
+      </g>
+    </svg>
+    <svg class="sunflower sunflower-2" viewBox="0 0 200 200" aria-hidden="true">
+      <g transform="translate(100,100)">
+        <g fill="#ffcf33">
+          <ellipse rx="14" ry="42" transform="rotate(0) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(24) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(48) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(72) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(96) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(120) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(144) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(168) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(192) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(216) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(240) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(264) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(288) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(312) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(336) translate(0,-48)"/>
+        </g>
+        <circle r="34" fill="#4e3019"/><circle r="24" fill="#6b4226" opacity="0.75"/>
+      </g>
+    </svg>
+    <svg class="sunflower sunflower-3" viewBox="0 0 200 200" aria-hidden="true">
+      <g transform="translate(100,100)">
+        <g fill="#f5b700">
+          <ellipse rx="14" ry="42" transform="rotate(0) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(30) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(60) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(90) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(120) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(150) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(180) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(210) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(240) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(270) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(300) translate(0,-48)"/><ellipse rx="14" ry="42" transform="rotate(330) translate(0,-48)"/>
+        </g>
+        <circle r="32" fill="#5c3a21"/>
+      </g>
+    </svg>
+  </div>
+
+  <div id="heartLayer"></div>
+
+  <div class="progress-dots" id="progressDots">
+    <span class="dot active" onclick="goToSlide(0)"></span>
+    <span class="dot" onclick="goToSlide(1)"></span>
+    <span class="dot" onclick="goToSlide(2)"></span>
+    <span class="dot" onclick="goToSlide(3)"></span>
+    <span class="dot" onclick="goToSlide(4)"></span>
+  </div>
+
+  <main class="stage">
+    <!-- Bảng 1: Mở đầu có khung ảnh vòm trang trí cô Ngọc Anh -->
+    <section class="card active" data-index="0">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <span class="badge">🌻 Món quà nhỏ gửi cô</span>
+          <h1>Cô Ngọc Anh đã sẵn sàng cho những bất ngờ sắp tới chưa?</h1>
+          <p class="content-text">Có vài điều chúng em luôn muốn nói với cô từ rất lâu. Cô chọn một trong hai nút bên dưới để mở khóa nhé!</p>
+          <div class="btn-group">
+            <button class="btn btn-primary" onclick="startMusicAndNext()">Sẵn sàng</button>
+            <button class="btn btn-yes" onclick="startMusicAndNext()">Yes ✨</button>
+          </div>
+        </div>
+        <div class="portrait-frame">
+          <img src=" d:\New folder (6)\1797770273069_7321366343984345739_7321366343984345739_8fe07503ba7f5202d05df44aa6d53f88.jpg" alt="Cô Ngọc Anh trong tà áo dài vàng" />
+          <span class="portrait-tag">Cô Ngọc Anh · 🌻</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card" data-index="1">
+      <div class="card-header-row">
+        <img class="mini-avatar" src="d:\New folder (6)\1797770273069_7321366343984345739_7321366343984345739_8fe07503ba7f5202d05df44aa6d53f88.jpg" alt="Cô Ngọc Anh" />
+        <div class="icon-top">🌷</div>
+      </div>
+      <span class="badge">Hiện tại</span>
+      <h2>Lời cảm ơn đến cô của hiện tại</h2>
+      <p class="content-text">Cảm ơn cô <strong>Ngọc Anh</strong> vì ngay lúc này vẫn luôn kiên nhẫn đồng hành, lắng nghe và truyền lửa cho từng tiết học của chúng em. Giữa những áp lực của tuổi học trò, sự tận tâm và nụ cười của cô luôn là điều khiến cả lớp cảm thấy ấm áp và vững tin hơn mỗi ngày.</p>
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="prevSlide()">← Lùi về</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Tiếp theo →</button>
+      </div>
+    </section>
+
+    <section class="card" data-index="2">
+      <div class="card-header-row">
+        <img class="mini-avatar" src="d:\New folder (6)\1797770273069_7321366343984345739_7321366343984345739_8fe07503ba7f5202d05df44aa6d53f88.jpg" alt="Cô Ngọc Anh" />
+        <div class="icon-top">☀️</div>
+      </div>
+      <span class="badge">Quá khứ & Tương lai</span>
+      <h2>Cảm ơn cô vì tất cả những điều đã qua và sắp tới</h2>
+      <p class="content-text">Cảm ơn cô trong <strong>quá khứ</strong> vì đã không bỏ cuộc, đã dìu dắt chúng em qua những ngày còn ngô nghê nhất. Và cảm ơn cô của <strong>tương lai</strong> vì những bài học, những kỷ niệm đẹp đẽ mà chúng em chắc chắn sẽ còn mang theo suốt chặng đường thanh xuân sau này.</p>
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="prevSlide()">← Lùi về</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Tiếp theo →</button>
+      </div>
+    </section>
+
+    <section class="card" data-index="3">
+      <div class="card-header-row">
+        <img class="mini-avatar" src="d:\New folder (6)\1797770273069_7321366343984345739_7321366343984345739_8fe07503ba7f5202d05df44aa6d53f88.jpg" alt="Cô Ngọc Anh" />
+        <div class="icon-top">🕊️</div>
+      </div>
+      <span class="badge">Lời xin lỗi chân thành</span>
+      <h2>Chúng em xin lỗi cô rất nhiều...</h2>
+      <p class="content-text">Xin lỗi cô vì đã có những lúc chúng em <strong>phá phách, nghịch ngợm</strong> và bồng bột. Xin lỗi vì đôi khi đã <strong>vô tâm, không quan tâm đến suy nghĩ và cảm xúc của cô</strong>, làm cô buồn và mệt mỏi. Mong cô luôn giữ gìn sức khỏe và tha thứ cho những vụng về của tuổi trẻ chúng em.</p>
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="prevSlide()">← Lùi về</button>
+        <button class="btn btn-primary" onclick="nextSlide()">Tiếp theo →</button>
+      </div>
+    </section>
+
+    <section class="card special" data-index="4">
+      <div class="card-header-row">
+        <img class="mini-avatar" src="d:\New folder (6)\1797770273069_7321366343984345739_7321366343984345739_8fe07503ba7f5202d05df44aa6d53f88.jpg" alt="Cô Ngọc Anh" />
+        <div class="icon-top">💖🌻</div>
+      </div>
+      <span class="badge">Bất ngờ đặc biệt nhất</span>
+      <h2>Đường dẫn tới vườn hoa dành riêng cho cô Ngọc Anh</h2>
+      <p class="content-text">Mọi lời cảm ơn, xin lỗi và những kỷ niệm đẹp nhất đều được chúng em cất giữ ở khu vườn nhỏ phía dưới. Mời cô bước vào nhé!</p>
+      <a class="btn btn-yes garden-link" href="https://quanvu1123.github.io/New-folder--3-/?fbclid=IwY2xjawWSEQhleHRuA2FlbQIxMQBwZG9mBXNydGMGYXBwX2lkDDM1MDY4NTUzMTcyOAABH1TogUywPN_RCA1vIrg3vpgpUtmhuvf8VPY3Mz3-QuIKDq2vkEwlAlqxOpcg_aem_0_TKufQP2Tpy2Km-jC-0Hw" target="_blank" rel="noopener noreferrer">🌸 Bước vào Vườn Hoa →</a>
+      <div class="nav-row">
+        <button class="btn btn-ghost" onclick="prevSlide()">← Lùi về</button>
+        <button class="btn btn-ghost" onclick="goToSlide(0)">Xem lại từ đầu ↺</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll('.card'));
+    const dots = Array.from(document.querySelectorAll('.dot'));
+    const heartLayer = document.getElementById('heartLayer');
+    const bgmAudio = document.getElementById('bgmAudio');
+    const musicDock = document.getElementById('musicDock');
+    const musicLabel = document.getElementById('musicLabel');
+    const volSlider = document.getElementById('volSlider');
+
+    let currentIndex = 0;
+    let heartTimer = null;
+    let isPlaying = false;
+    let userMuted = false;
+    let fadeRaf = null;
+    let targetVolume = Number(volSlider.value);
+
+    function fadeVolume(toVol, durationMs = 2400, onDone) {
+      if (fadeRaf) cancelAnimationFrame(fadeRaf);
+      const fromVol = bgmAudio.volume;
+      const start = performance.now();
+      const step = (now) => {
+        const t = Math.min(1, (now - start) / durationMs);
+        const eased = 1 - Math.pow(1 - t, 3);
+        bgmAudio.volume = Math.max(0, Math.min(1, fromVol + (toVol - fromVol) * eased));
+        if (t < 1) {
+          fadeRaf = requestAnimationFrame(step);
+        } else if (onDone) {
+          onDone();
+        }
+      };
+      fadeRaf = requestAnimationFrame(step);
+    }
+
+    async function tryPlaySoftBgm(force = false) {
+      if (userMuted && !force) return;
+      userMuted = false;
+      try {
+        if (bgmAudio.paused) {
+          bgmAudio.volume = 0.02;
+          await bgmAudio.play();
+        }
+        isPlaying = true;
+        updateMusicUI();
+        fadeVolume(targetVolume, 2400);
+      } catch {}
+    }
+
+    function toggleMusic() {
+      if (!isPlaying || bgmAudio.paused) {
+        tryPlaySoftBgm(true);
+      } else {
+        userMuted = true;
+        fadeVolume(0.0, 500, () => {
+          bgmAudio.pause();
+          isPlaying = false;
+          updateMusicUI();
+        });
+      }
+    }
+
+    function updateMusicUI() {
+      musicDock.classList.toggle('playing', isPlaying && !bgmAudio.paused);
+      musicLabel.textContent = isPlaying && !bgmAudio.paused ? 'Đang phát' : 'Bật nhạc';
+    }
+
+    volSlider.addEventListener('input', () => {
+      targetVolume = Number(volSlider.value);
+      if (!bgmAudio.paused) bgmAudio.volume = targetVolume;
+    });
+
+    function startMusicAndNext() {
+      tryPlaySoftBgm(true);
+      nextSlide();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      bgmAudio.volume = 0.02;
+      tryPlaySoftBgm(false);
+    });
+
+    const unlockOnce = () => {
+      tryPlaySoftBgm(false);
+      document.removeEventListener('pointerdown', unlockOnce);
+      document.removeEventListener('keydown', unlockOnce);
+    };
+    document.addEventListener('pointerdown', unlockOnce, { once: true });
+    document.addEventListener('keydown', unlockOnce, { once: true });
+
+    function spawnPetals() {
+      const colors = ['#ffd166', '#ff8fab', '#a2d2ff', '#ffe066'];
+      for (let i = 0; i < 18; i++) {
+        const petal = document.createElement('span');
+        petal.className = 'petal';
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.background = colors[i % colors.length];
+        petal.style.animationDuration = (7 + Math.random() * 8) + 's';
+        petal.style.animationDelay = (-Math.random() * 10) + 's';
+        petal.style.width = (10 + Math.random() * 10) + 'px';
+        petal.style.height = petal.style.width;
+        document.body.appendChild(petal);
+      }
+    }
+
+    function startHearts() {
+      if (heartTimer) return;
+      const icons = ['💖', '💗', '💓', '💕', '❤️', '🌸'];
+      const createHeart = () => {
+        const h = document.createElement('span');
+        h.className = 'floating-heart';
+        h.textContent = icons[Math.floor(Math.random() * icons.length)];
+        h.style.left = (Math.random() * 94 + 3) + 'vw';
+        h.style.fontSize = (18 + Math.random() * 20) + 'px';
+        const duration = 3.2 + Math.random() * 2.5;
+        h.style.animationDuration = duration + 's';
+        heartLayer.appendChild(h);
+        setTimeout(() => h.remove(), duration * 1000);
+      };
+      for (let i = 0; i < 10; i++) setTimeout(createHeart, i * 120);
+      heartTimer = setInterval(createHeart, 340);
+    }
+
+    function stopHearts() {
+      if (heartTimer) { clearInterval(heartTimer); heartTimer = null; }
+    }
+
+    function goToSlide(targetIndex) {
+      if (targetIndex < 0 || targetIndex >= cards.length || targetIndex === currentIndex) return;
+      cards.forEach((card, idx) => {
+        card.classList.remove('active', 'prev');
+        if (idx < targetIndex) card.classList.add('prev');
+      });
+      cards[targetIndex].classList.add('active');
+      dots.forEach((dot, idx) => dot.classList.toggle('active', idx === targetIndex));
+      currentIndex = targetIndex;
+      if (currentIndex === cards.length - 1) startHearts();
+      else stopHearts();
+    }
+
+    function nextSlide() { goToSlide(currentIndex + 1); }
+    function prevSlide() { goToSlide(currentIndex - 1); }
+
+    spawnPetals();
+  </script>
+</body>
+</html>
